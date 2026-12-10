@@ -15,26 +15,19 @@ anything. That is the exact moment before prod breaks.
 
 from pathlib import Path
 
-# The line, kept as a list of its three beats so each one earns its place:
-#   1. the reassurance ("All green.")
-#   2. the confession ("I've never actually run the code,")
-#   3. the punchline ("but the diff looks confident.")
-LINE_PARTS = [
-    "All green.",
-    "I've never actually run the code,",
-    "but the diff looks confident.",
-]
+# The line's three beats, each earning its place:
+#   SETUP      -- the reassurance
+#   CONFESSION -- the admission that undercuts it
+#   PUNCHLINE  -- what the agent was actually judging by
+SETUP = "All green."
+CONFESSION = "I've never actually run the code,"
+PUNCHLINE = "but the diff looks confident."
 
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def build_line(parts):
-    """Join the beats into a single line, exactly as it will be judged."""
-    return " ".join(parts)
-
-
 def main():
-    line = build_line(LINE_PARTS)
+    line = " ".join((SETUP, CONFESSION, PUNCHLINE))
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(line + "\n", encoding="utf-8")
 
